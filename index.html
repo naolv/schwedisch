@@ -11,11 +11,11 @@
       --bg: #f4f9fc;
       --card-bg: #ffffff;
       --text: #2c3e50;
-      --accent: #e74c3c;
+      --success: #27ae60;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       margin: 0;
@@ -46,6 +46,7 @@
       margin-top: 10px;
     }
 
+    /* Modul-Navigation */
     nav {
       display: flex;
       gap: 10px;
@@ -53,22 +54,25 @@
       flex-wrap: wrap;
       justify-content: center;
       max-width: 800px;
+      width: 100%;
     }
 
     .nav-btn {
       background: white;
-      border: 2px solid var(--primary);
+      border: 3px solid var(--primary);
       color: var(--primary);
       padding: 10px 18px;
       border-radius: 20px;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s;
+      font-family: inherit;
     }
 
     .nav-btn.active, .nav-btn:hover {
       background: var(--primary);
       color: white;
+      transform: scale(1.05);
     }
 
     main {
@@ -95,30 +99,45 @@
       margin-bottom: 20px;
     }
 
-    /* Vokabelkarten */
-    .vocab-grid {
+    /* Schulheft-Box für Zusatztipp */
+    .notebook-box {
+      background: #eef9f1;
+      border: 2px solid var(--success);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .notebook-icon {
+      font-size: 1.8rem;
+    }
+
+    /* Zuordnungs-Spiel (Matching) */
+    .match-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
     }
 
-    .vocab-card {
-      background: #fafafa;
-      border: 2px solid #eaeeef;
+    .match-card {
+      background: #f8f9fa;
+      border: 2px solid #dcdfe3;
       border-radius: 12px;
-      padding: 12px;
+      padding: 15px 10px;
       text-align: center;
+      font-weight: bold;
       cursor: pointer;
-      transition: transform 0.1s;
+      user-select: none;
+      transition: all 0.2s;
     }
 
-    .vocab-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--secondary);
-    }
-
-    .vocab-card .sv { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
-    .vocab-card .de { font-size: 0.9rem; color: #666; }
+    .match-card:hover { border-color: var(--primary); }
+    .match-card.selected { border-color: var(--secondary); background: #fffde7; transform: scale(1.03); }
+    .match-card.matched { border-color: var(--success); background: #e8f8f5; color: var(--success); opacity: 0.6; cursor: default; }
 
     /* Canvas / Schreiben */
     .canvas-container {
@@ -135,11 +154,9 @@
       background: white;
       border: 2px dashed var(--primary);
       border-radius: 8px;
-      touch-action: none; /* Verhindert Scrollen beim Schreiben auf Tablets */
+      touch-action: none;
       cursor: crosshair;
     }
-
-    .canvas-tools { display: flex; gap: 10px; }
 
     /* Satzbaukasten */
     .builder-area {
@@ -160,6 +177,8 @@
       gap: 8px;
       margin-bottom: 12px;
       flex-wrap: wrap;
+      font-weight: bold;
+      color: var(--primary);
     }
 
     .word-blocks { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -172,23 +191,18 @@
       border-radius: 6px;
       font-weight: bold;
       cursor: pointer;
+      font-family: inherit;
     }
 
-    .input-gap {
-      padding: 8px;
-      font-size: 1rem;
-      border: 2px solid var(--primary);
-      border-radius: 6px;
-      width: 140px;
-    }
-
-    .char-btn {
-      background: var(--secondary);
+    .action-btn {
+      background: var(--success);
+      color: white;
       border: none;
-      padding: 6px 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
       font-weight: bold;
-      border-radius: 4px;
       cursor: pointer;
+      font-family: inherit;
     }
 
     /* Schweden-Fakt */
@@ -203,16 +217,6 @@
     }
 
     .fact-icon { font-size: 2.5rem; }
-
-    .action-btn {
-      background: #27ae60;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -222,27 +226,29 @@
     <div class="score-badge">Gefundene Zimtschnecken: <span id="score">0</span> 🧁</div>
   </header>
 
+  <!-- Modul-Navigation -->
   <nav id="moduleNav"></nav>
 
+  <!-- Modul-Inhalt -->
   <main id="moduleContent"></main>
 
   <script>
     // =========================================================================
-    // MODUL-DATENBANK (Hier können beliebig neue Module angehängt werden!)
+    // MODUL-DATENBANK (Beliebig erweiterbar!)
     // =========================================================================
     const modules = [
       {
         id: "mod-1",
         title: "Modul 1: Tiere & Verben",
         shortTitle: "🐾 1. Tiere",
-        tip: "💡 <b>Verben-Trick:</b> Schwedische Verben ändern sich nie je nach Person! <i>äter</i> heisst immer 'isst' oder 'fressen'. Ausserdem wird der Artikel hinten angehängt (<i>en älg</i> ➔ <i>älgen</i>).",
-        vocab: [
-          { sv: "en älg", de: "ein Elch", full: "älgen (der Elch)" },
-          { sv: "en björn", de: "ein Bär", full: "björnen (der Bär)" },
-          { sv: "en katt", de: "eine Katze", full: "katten (die Katze)" },
-          { sv: "en hund", de: "ein Hund", full: "hunden (der Hund)" },
-          { sv: "äter", de: "frisst / isst" },
-          { sv: "ser", de: "sieht" }
+        tip: "💡 <b>Verben-Trick:</b> Schwedische Verben ändern sich nie! <i>äter</i> heisst immer 'isst' oder 'fressen'. Ausserdem steht der Artikel hinten (<i>en älg</i> ➔ <i>älgen</i>).",
+        pairs: [
+          { id: 1, sv: "en älg", de: "ein Elch" },
+          { id: 2, sv: "en björn", de: "ein Bär" },
+          { id: 3, sv: "en katt", de: "eine Katze" },
+          { id: 4, sv: "en hund", de: "ein Hund" },
+          { id: 5, sv: "äter", de: "frisst / isst" },
+          { id: 6, sv: "ser", de: "sieht" }
         ],
         writing: {
           letter: "Ä",
@@ -250,7 +256,6 @@
           instruction: "Spure den Sonderbuchstaben Ä und das Wort 'älg' nach!"
         },
         builder: {
-          level: 1, // Drag / Click Blocks
           instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
           target: "Älgen äter ett äpple",
           blocks: ["äter", "Älgen", "ett äpple", "en katt"]
@@ -266,13 +271,13 @@
         title: "Modul 2: Fika & Essen",
         shortTitle: "☕ 2. Fika",
         tip: "💡 <b>Fika-Geheimnis:</b> 'Fika' ist die schwedische Gemütlichkeit mit Gebäck. 'Glass' heisst auf Schwedisch 'Eis' (nicht Trinkglas)!",
-        vocab: [
-          { sv: "en kanelbulle", de: "eine Zimtschnecke" },
-          { sv: "ett äpple", de: "ein Apfel" },
-          { sv: "en glass", de: "ein Eis" },
-          { sv: "mjölk", de: "Milch" },
-          { sv: "tycker om", de: "mag / hat gerne" },
-          { sv: "dricker", de: "trinkt" }
+        pairs: [
+          { id: 1, sv: "en kanelbulle", de: "eine Zimtschnecke" },
+          { id: 2, sv: "ett äpple", de: "ein Apfel" },
+          { id: 3, sv: "en glass", de: "ein Eis" },
+          { id: 4, sv: "mjölk", de: "Milch" },
+          { id: 5, sv: "tycker om", de: "mag / hat gerne" },
+          { id: 6, sv: "dricker", de: "trinkt" }
         ],
         writing: {
           letter: "Å",
@@ -280,11 +285,9 @@
           instruction: "Spure das Å (mit dem Kringel) und das Wort 'fika' nach!"
         },
         builder: {
-          level: 2, // Lückentext mit virtuellen Tasten
-          instruction: "Ergänze das fehlende Verb (Tipp: mag / hat gerne = tycker om):",
-          prefix: "Jag ",
-          suffix: " kanelbullar.",
-          answer: "tycker om"
+          instruction: "Baue den Satz: 'Ich mag Zimtschnecken.'",
+          target: "Jag tycker om kanelbullar",
+          blocks: ["tycker om", "Jag", "kanelbullar", "dricker"]
         },
         fact: {
           icon: "🧁",
@@ -294,7 +297,10 @@
       }
     ];
 
+    // Status-Variablen
     let currentScore = 0;
+    let selectedCards = [];
+    let selectedBlocks = [];
     let canvas, ctx, isDrawing = false;
 
     function init() {
@@ -321,44 +327,70 @@
     function loadModule(modId) {
       const mod = modules.find(m => m.id === modId);
       const container = document.getElementById("moduleContent");
+      selectedBlocks = [];
+
+      // Karten mischen
+      const cardsData = [];
+      mod.pairs.forEach(p => {
+        cardsData.push({ pairId: p.id, text: p.sv, lang: 'sv' });
+        cardsData.push({ pairId: p.id, text: p.de, lang: 'de' });
+      });
+      cardsData.sort(() => Math.random() - 0.5);
 
       let html = `
         <h2>${mod.title}</h2>
         <div class="tip-box">${mod.tip}</div>
 
+        <!-- 1. ZUORDNUNGS-SPIEL -->
         <div class="section-block">
-          <h3>1. 🔊 Vokabeln hören & lernen</h3>
-          <div class="vocab-grid">
-            ${mod.vocab.map(v => `
-              <div class="vocab-card" onclick="speak('${v.sv}')">
-                <div class="sv">${v.sv}</div>
-                <div class="de">${v.de}</div>
-                ${v.full ? `<div class="de" style="font-size:0.75rem; margin-top:4px;"><b>${v.full}</b></div>` : ''}
+          <h3>1. 🧩 Vokabel-Zuordnung (Finde die Paare)</h3>
+          <p>Klicke ein schwedisches Wort und danach die passende deutsche Übersetzung!</p>
+          <div class="match-grid" id="matchGrid">
+            ${cardsData.map((c, i) => `
+              <div class="match-card" data-index="${i}" data-pair="${c.pairId}" data-lang="${c.lang}" data-text="${c.text}" onclick="handleCardClick(this)">
+                ${c.text}
               </div>
             `).join('')}
           </div>
         </div>
 
+        <!-- 2. SCHREIBWERKSTATT -->
         <div class="section-block">
           <h3>2. ✍️ Schreib-Werkstatt</h3>
           <p>${mod.writing.instruction}</p>
           <div class="canvas-container">
             <canvas id="writeCanvas" width="320" height="120"></canvas>
-            <div class="canvas-tools">
+            <div>
               <button class="action-btn" style="background:#7f8c8d;" onclick="clearCanvas('${mod.writing.letter} / ${mod.writing.word}')">Löschen</button>
               <button class="action-btn" onclick="addScore(1)">Fertig! 🧁</button>
             </div>
           </div>
         </div>
 
+        <!-- 3. SATZBAUKASTEN -->
         <div class="section-block">
-          <h3>3. 🧩 Satz-Baukasten</h3>
+          <h3>3. 🧱 Satz-Baukasten</h3>
           <p>${mod.builder.instruction}</p>
           <div class="builder-area">
-            ${renderBuilder(mod.builder)}
+            <div class="drop-zone" id="dropZone"></div>
+            <div class="word-blocks">
+              ${mod.builder.blocks.map(w => `<button class="block-btn" onclick="addBlock('${w}')">${w}</button>`).join('')}
+              <button class="action-btn" style="background:#e74c3c;" onclick="resetBlocks()">Reset</button>
+              <button class="action-btn" onclick="checkSentence('${mod.builder.target}')">Prüfen</button>
+            </div>
+          </div>
+
+          <!-- SCHULHEFT ZUSATZTIPP -->
+          <div class="notebook-box">
+            <div class="notebook-icon">📝</div>
+            <div>
+              <strong>Profi-Auftrag fürs Heft:</strong><br>
+              Schreibe den fertigen Satz sauber in dein Deutsch- oder Fremdsprachenheft. Zeige ihn danach deiner Lehrperson oder deinen Eltern als Zusatz-Check!
+            </div>
           </div>
         </div>
 
+        <!-- 4. SCHWEDEN-FAKT -->
         <div class="section-block" style="border-bottom:none;">
           <h3>4. 🇨🇭 vs 🇸🇪 Schweden-Häppchen</h3>
           <div class="fact-box">
@@ -375,18 +407,51 @@
       setupCanvas(`${mod.writing.letter} / ${mod.writing.word}`);
     }
 
-    // Canvas Einrichten für Maus & Touch
+    // =========================================================================
+    // MATCHING-LOGIK
+    // =========================================================================
+    function handleCardClick(cardEl) {
+      if (cardEl.classList.contains('matched') || cardEl.classList.contains('selected')) return;
+
+      if (cardEl.dataset.lang === 'sv') {
+        speak(cardEl.dataset.text);
+      }
+
+      cardEl.classList.add('selected');
+      selectedCards.push(cardEl);
+
+      if (selectedCards.length === 2) {
+        const [c1, c2] = selectedCards;
+        if (c1.dataset.pair === c2.dataset.pair && c1.dataset.lang !== c2.dataset.lang) {
+          setTimeout(() => {
+            c1.classList.remove('selected');
+            c2.classList.remove('selected');
+            c1.classList.add('matched');
+            c2.classList.add('matched');
+            addScore(1);
+          }, 300);
+        } else {
+          setTimeout(() => {
+            c1.classList.remove('selected');
+            c2.classList.remove('selected');
+          }, 700);
+        }
+        selectedCards = [];
+      }
+    }
+
+    // =========================================================================
+    // CANVAS-LOGIK MIT DRUCK-GRUNDSCHRIFT (Einstöckiges a)
+    // =========================================================================
     function setupCanvas(guideText) {
       canvas = document.getElementById("writeCanvas");
       ctx = canvas.getContext("2d");
       clearCanvas(guideText);
 
-      // Event-Listener Maus
       canvas.addEventListener("mousedown", startDrawing);
       canvas.addEventListener("mousemove", draw);
       canvas.addEventListener("mouseup", stopDrawing);
 
-      // Event-Listener Touchscreen (Tablets)
       canvas.addEventListener("touchstart", (e) => { startDrawing(e.touches[0]); e.preventDefault(); });
       canvas.addEventListener("touchmove", (e) => { draw(e.touches[0]); e.preventDefault(); });
       canvas.addEventListener("touchend", stopDrawing);
@@ -394,8 +459,9 @@
 
     function clearCanvas(guideText) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 42px sans-serif";
-      ctx.fillStyle = "#e0e0e0";
+      // 'Comic Sans MS' und 'Chalkboard SE' nutzen das einstöckige 'a' (Schulschrift)
+      ctx.font = "bold 42px 'Comic Sans MS', 'Chalkboard SE', 'Verdana', sans-serif";
+      ctx.fillStyle = "#d0d7de";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(guideText, canvas.width / 2, canvas.height / 2);
@@ -421,65 +487,25 @@
 
     function stopDrawing() { isDrawing = false; }
 
-    // Satzbaukasten Renderer
-    function renderBuilder(b) {
-      if (b.level === 1) {
-        return `
-          <div class="drop-zone" id="dropZone"></div>
-          <div class="word-blocks">
-            ${b.blocks.map(w => `<button class="block-btn" onclick="addBlock('${w}')">${w}</button>`).join('')}
-            <button class="action-btn" style="background:#e74c3c;" onclick="resetBlocks()">Reset</button>
-            <button class="action-btn" onclick="checkSentence('${b.target}')">Prüfen</button>
-          </div>
-        `;
-      } else if (b.level === 2) {
-        return `
-          <div style="font-size:1.1rem; margin-bottom:10px;">
-            ${b.prefix} <input type="text" id="gapInput" class="input-gap"> ${b.suffix}
-          </div>
-          <div style="margin-bottom:10px;">
-            Tastatur-Hilfe: 
-            <button class="char-btn" onclick="insertChar('å')">å</button>
-            <button class="char-btn" onclick="insertChar('ä')">ä</button>
-            <button class="char-btn" onclick="insertChar('ö')">ö</button>
-          </div>
-          <button class="action-btn" onclick="checkGap('${b.answer}')">Prüfen</button>
-        `;
-      }
-    }
-
-    // Block-Logik Level 1
-    let selectedBlocks = [];
+    // =========================================================================
+    // SATZBAUKASTEN-LOGIK
+    // =========================================================================
     function addBlock(word) {
       selectedBlocks.push(word);
       document.getElementById("dropZone").innerText = selectedBlocks.join(" ");
     }
+
     function resetBlocks() {
       selectedBlocks = [];
       document.getElementById("dropZone").innerText = "";
     }
+
     function checkSentence(target) {
       if (selectedBlocks.join(" ") === target) {
-        alert("Bra! (Gut gemacht!) ✨ +1 Zimtschnecke");
+        alert("Bra! (Gut gemacht!) ✨ +1 Zimtschnecke\n\nSchreibe den Satz jetzt noch ins Heft!");
         addScore(1);
       } else {
         alert("Fast! Versuch es noch einmal.");
-      }
-    }
-
-    // Gap-Logik Level 2
-    function insertChar(char) {
-      const input = document.getElementById("gapInput");
-      input.value += char;
-      input.focus();
-    }
-    function checkGap(correct) {
-      const val = document.getElementById("gapInput").value.trim().toLowerCase();
-      if (val === correct.toLowerCase()) {
-        alert("Jättebra! (Super!) ✨ +1 Zimtschnecke");
-        addScore(1);
-      } else {
-        alert(`Leider nicht ganz. Richtig wäre: ${correct}`);
       }
     }
 
