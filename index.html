@@ -6,12 +6,13 @@
   <title>Sven Elchs Schwedisch-Abenteuer 🇸🇪🇨🇭</title>
   <style>
     :root {
-      --primary: #006aa7;   /* Schwedenblau */
-      --secondary: #fecc00; /* Schwedengelb */
+      --primary: #006aa7;
+      --secondary: #fecc00;
       --bg: #f4f9fc;
       --card-bg: #ffffff;
       --text: #2c3e50;
       --success: #27ae60;
+      --warning: #e67e22;
     }
 
     body {
@@ -46,7 +47,6 @@
       margin-top: 10px;
     }
 
-    /* Modul-Navigation */
     nav {
       display: flex;
       gap: 10px;
@@ -67,7 +67,6 @@
       cursor: pointer;
       transition: all 0.2s;
       font-family: inherit;
-      font-size: 0.95rem;
     }
 
     .nav-btn.active, .nav-btn:hover {
@@ -100,7 +99,6 @@
       margin-bottom: 20px;
     }
 
-    /* Schulheft-Box */
     .notebook-box {
       background: #eef9f1;
       border: 2px solid var(--success);
@@ -113,11 +111,8 @@
       font-size: 0.95rem;
     }
 
-    .notebook-icon {
-      font-size: 1.8rem;
-    }
+    .notebook-icon { font-size: 1.8rem; }
 
-    /* Zuordnungs-Spiel (Matching) */
     .match-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -140,7 +135,6 @@
     .match-card.selected { border-color: var(--secondary); background: #fffde7; transform: scale(1.03); }
     .match-card.matched { border-color: var(--success); background: #e8f8f5; color: var(--success); opacity: 0.6; cursor: default; }
 
-    /* Canvas / Schreiben */
     .canvas-container {
       display: flex;
       flex-direction: column;
@@ -159,7 +153,6 @@
       cursor: crosshair;
     }
 
-    /* Satzbaukasten */
     .builder-area {
       background: #fdfaf0;
       padding: 15px;
@@ -206,7 +199,20 @@
       font-family: inherit;
     }
 
-    /* Schweden-Fakt */
+    .quiz-box {
+      background: #fff8e7;
+      border: 2px solid var(--warning);
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
     .fact-box {
       background: #fff8e7;
       border: 2px solid var(--secondary);
@@ -227,16 +233,10 @@
     <div class="score-badge">Gefundene Zimtschnecken: <span id="score">0</span> 🧁</div>
   </header>
 
-  <!-- Modul-Navigation -->
   <nav id="moduleNav"></nav>
-
-  <!-- Modul-Inhalt -->
   <main id="moduleContent"></main>
 
   <script>
-    // =========================================================================
-    // MODUL-DATENBANK (5 Module)
-    // =========================================================================
     const modules = [
       {
         id: "mod-1",
@@ -259,7 +259,13 @@
         builder: {
           instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
           target: "Älgen äter ett äpple",
-          blocks: ["äter", "Älgen", "ett äpple", "en katt"]
+          blocks: ["äter", "Älgen", "ett äpple", "en katt"],
+          task: "🗣️ <b>Sprech- & Malaufgabe:</b> Lies diesen Satz 3x laut vor! Schreibe ihn dann ins Heft und zeichne ein kleines Bild von einem Elch dazu."
+        },
+        test: {
+          question: "Was heisst 'ein Elch' auf Schwedisch?",
+          correct: "en älg",
+          options: ["en älg", "en björn", "en hund"]
         },
         fact: {
           icon: "🫎",
@@ -288,108 +294,27 @@
         builder: {
           instruction: "Baue den Satz: 'Ich mag Zimtschnecken.'",
           target: "Jag tycker om kanelbullar",
-          blocks: ["tycker om", "Jag", "kanelbullar", "dricker"]
+          blocks: ["tycker om", "Jag", "kanelbullar", "dricker"],
+          task: "✍️ <b>Übersetzungs-Check:</b> Schreibe den Satz ins Heft und schreibe auf Deutsch darunter, was er bedeutet."
+        },
+        test: {
+          question: "Was heisst 'eine Zimtschnecke'?",
+          correct: "en kanelbulle",
+          options: ["ett äpple", "en kanelbulle", "mjölk"]
         },
         fact: {
           icon: "🧁",
           title: "Schweden vs. Schweiz: Z'Nüni vs. Fika",
           text: "Während Schweizer Kinder Z'Nüni essen, machen Schweden 'Fika'. Am Samstag gibt es ausserdem 'Lördagsgodis': Da kaufen schwedische Kinder ihre wöchentliche Tüte Süssigkeiten!"
         }
-      },
-      {
-        id: "mod-3",
-        title: "Modul 3: Zahlen",
-        shortTitle: "Modul 3: Zahlen 🔢",
-        tip: "💡 <b>Zahlen-Tipp:</b> Die schwedische Eins heisst <i>ett</i> oder <i>en</i>. Die Drei <i>tre</i> tönt fast wie im Deutschen!",
-        pairs: [
-          { id: 1, sv: "ett", de: "eins" },
-          { id: 2, sv: "två", de: "zwei" },
-          { id: 3, sv: "tre", de: "drei" },
-          { id: 4, sv: "fyra", de: "vier" },
-          { id: 5, sv: "fem", de: "fünf" },
-          { id: 6, sv: "har", de: "hat / habe" }
-        ],
-        writing: {
-          letter: "Ö",
-          word: "två",
-          instruction: "Spure das Ö und das Wort 'två' (zwei) nach!"
-        },
-        builder: {
-          instruction: "Baue den Satz: 'Ich habe drei Katzen.'",
-          target: "Jag har tre katter",
-          blocks: ["har", "Jag", "tre katter", "två"]
-        },
-        fact: {
-          icon: "🔢",
-          title: "Zahlen auf Schwedisch",
-          text: "In Schweden zählt man ganz ähnlich wie auf Deutsch. Probier mal: Ett, två, tre, fyra, fem!"
-        }
-      },
-      {
-        id: "mod-4",
-        title: "Modul 4: Farben",
-        shortTitle: "Modul 4: Farben 🎨",
-        tip: "💡 <b>Farben-Tipp:</b> Schweden ist bekannt für seine gelb-blaue Flagge (<i>gul och blå</i>) und die roten Häuser (<i>röd</i>).",
-        pairs: [
-          { id: 1, sv: "blå", de: "blau" },
-          { id: 2, sv: "gul", de: "gelb" },
-          { id: 3, sv: "röd", de: "rot" },
-          { id: 4, sv: "grön", de: "grün" },
-          { id: 5, sv: "vit", de: "weiss" },
-          { id: 6, sv: "är", de: "ist / sind" }
-        ],
-        writing: {
-          letter: "A",
-          word: "blå",
-          instruction: "Spure den Buchstaben A und das Wort 'blå' (blau) nach!"
-        },
-        builder: {
-          instruction: "Baue den Satz: 'Das Haus ist rot.'",
-          target: "Huset är rött",
-          blocks: ["är", "Huset", "rött", "blå"]
-        },
-        fact: {
-          icon: "🎨",
-          title: "Schwedenrot (Faluröd)",
-          text: "Die typischen roten Häuser in Schweden haben eine ganz besondere Farbe aus einer altem Kupfermine in Falun."
-        }
-      },
-      {
-        id: "mod-5",
-        title: "Modul 5: Familie",
-        shortTitle: "Modul 5: Familie 👨‍👩‍👧",
-        tip: "💡 <b>Familien-Tipp:</b> Auf Schwedisch unterscheidet man oft genau: <i>mamma</i> (Mama) und <i>pappa</i> (Papa).",
-        pairs: [
-          { id: 1, sv: "mamma", de: "Mama" },
-          { id: 2, sv: "pappa", de: "Papa" },
-          { id: 3, sv: "bror", de: "Bruder" },
-          { id: 4, sv: "syster", de: "Schwester" },
-          { id: 5, sv: "barn", de: "Kind / Kinder" },
-          { id: 6, sv: "älskar", de: "liebt" }
-        ],
-        writing: {
-          letter: "M",
-          word: "mamma",
-          instruction: "Spure das M und das Wort 'mamma' nach!"
-        },
-        builder: {
-          instruction: "Baue den Satz: 'Ich liebe meine Mama.'",
-          target: "Jag älskar min mamma",
-          blocks: ["älskar", "Jag", "min mamma", "pappa"]
-        },
-        fact: {
-          icon: "🇸🇪",
-          title: "Schwedische Namen",
-          text: "Vielem schwedischen Nachnamen enden auf '-sson', zum Beispiel Karlsson oder Svensson!"
-        }
       }
     ];
 
-    // Status-Variablen
     let currentScore = 0;
     let selectedCards = [];
     let selectedBlocks = [];
     let canvas, ctx, isDrawing = false;
+    let canvasCompleted = false;
 
     function init() {
       renderNav();
@@ -416,8 +341,8 @@
       const mod = modules.find(m => m.id === modId);
       const container = document.getElementById("moduleContent");
       selectedBlocks = [];
+      canvasCompleted = false;
 
-      // Karten mischen
       const cardsData = [];
       mod.pairs.forEach(p => {
         cardsData.push({ pairId: p.id, text: p.sv, lang: 'sv' });
@@ -429,9 +354,9 @@
         <h2>${mod.title}</h2>
         <div class="tip-box">${mod.tip}</div>
 
-        <!-- 1. ZUORDNUNGS-SPIEL -->
+        <!-- 1. ZUORDNUNG -->
         <div class="section-block">
-          <h3>1. 🧩 Vokabel-Zuordnung (Finde die Paare)</h3>
+          <h3>1. 🧩 Vokabel-Zuordnung</h3>
           <p>Klicke ein schwedisches Wort und danach die passende deutsche Übersetzung!</p>
           <div class="match-grid" id="matchGrid">
             ${cardsData.map((c, i) => `
@@ -450,7 +375,7 @@
             <canvas id="writeCanvas" width="320" height="120"></canvas>
             <div>
               <button class="action-btn" style="background:#7f8c8d;" onclick="clearCanvas('${mod.writing.letter} / ${mod.writing.word}')">Löschen</button>
-              <button class="action-btn" onclick="addScore(1)">Fertig! 🧁</button>
+              <button class="action-btn" onclick="finishCanvas()">Fertig! 🧁</button>
             </div>
           </div>
         </div>
@@ -468,19 +393,27 @@
             </div>
           </div>
 
-          <!-- SCHULHEFT ZUSATZTIPP -->
           <div class="notebook-box">
             <div class="notebook-icon">📝</div>
-            <div>
-              <strong>Profi-Auftrag fürs Heft:</strong><br>
-              Schreibe den fertigen Satz sauber in dein Deutsch- oder Fremdsprachenheft. Zeige ihn danach deiner Lehrperson oder deinen Eltern als Zusatz-Check!
-            </div>
+            <div>${mod.builder.task}</div>
           </div>
         </div>
 
-        <!-- 4. SCHWEDEN-FAKT -->
+        <!-- 4. ABSCHLUSS-TEST -->
+        <div class="section-block">
+          <h3>4. 🎯 Abschluss-Check</h3>
+          <div class="quiz-box">
+            <strong>${mod.test.question}</strong>
+            <div class="quiz-options">
+              ${mod.test.options.map(o => `<button class="action-btn" onclick="checkQuiz('${o}', '${mod.test.correct}')">${o}</button>`).join('')}
+            </div>
+            <div id="quizResult" style="margin-top:10px; font-weight:bold;"></div>
+          </div>
+        </div>
+
+        <!-- 5. SCHWEDEN-FAKT -->
         <div class="section-block" style="border-bottom:none;">
-          <h3>4. 🇨🇭 vs 🇸🇪 Schweden-Häppchen</h3>
+          <h3>5. 🇨🇭 vs 🇸🇪 Schweden-Häppchen</h3>
           <div class="fact-box">
             <div class="fact-icon">${mod.fact.icon}</div>
             <div>
@@ -495,9 +428,6 @@
       setupCanvas(`${mod.writing.letter} / ${mod.writing.word}`);
     }
 
-    // =========================================================================
-    // MATCHING-LOGIK
-    // =========================================================================
     function handleCardClick(cardEl) {
       if (cardEl.classList.contains('matched') || cardEl.classList.contains('selected')) return;
 
@@ -528,9 +458,6 @@
       }
     }
 
-    // =========================================================================
-    // CANVAS-LOGIK MIT SCHULSCHRIFT (Einstöckiges a)
-    // =========================================================================
     function setupCanvas(guideText) {
       canvas = document.getElementById("writeCanvas");
       ctx = canvas.getContext("2d");
@@ -558,6 +485,16 @@
       ctx.lineCap = "round";
     }
 
+    function finishCanvas() {
+      if (!canvasCompleted) {
+        canvasCompleted = true;
+        addScore(1);
+        alert("Super geschrieben! ✨ Du hast eine Zimtschnecke verdient!");
+      } else {
+        alert("Du hast diese Schreibaufgabe bereits abgehakt! Fahre mit dem nächsten Teil fort. 👍");
+      }
+    }
+
     function startDrawing(e) {
       isDrawing = true;
       const rect = canvas.getBoundingClientRect();
@@ -574,9 +511,6 @@
 
     function stopDrawing() { isDrawing = false; }
 
-    // =========================================================================
-    // SATZBAUKASTEN-LOGIK
-    // =========================================================================
     function addBlock(word) {
       selectedBlocks.push(word);
       document.getElementById("dropZone").innerText = selectedBlocks.join(" ");
@@ -589,14 +523,25 @@
 
     function checkSentence(target) {
       if (selectedBlocks.join(" ") === target) {
-        alert("Bra! (Gut gemacht!) ✨ +1 Zimtschnecke\n\nSchreibe den Satz jetzt noch ins Heft!");
+        alert("Richtig gebaut! 🎉 Schau dir jetzt deinen Extra-Auftrag für das Heft an!");
         addScore(1);
       } else {
-        alert("Fast! Versuch es noch einmal.");
+        alert("Fast! Prüfe die Reihenfolge der Wörter noch einmal.");
       }
     }
 
-    // Audio & Punkte
+    function checkQuiz(selected, correct) {
+      const res = document.getElementById("quizResult");
+      if (selected === correct) {
+        res.style.color = "green";
+        res.innerHTML = "Bra! ✨ Das ist richtig! Du beherrschst dieses Wort vollkommen.";
+        addScore(1);
+      } else {
+        res.style.color = "red";
+        res.innerHTML = `⚠️ Nicht ganz. Richtige Antwort: <b>${correct}</b>.<br>✍️ <b>Zusatz-Aufgabe:</b> Schreibe dieses Wort 3x sauber in dein Heft, damit es sitzt!`;
+      }
+    }
+
     function speak(text) {
       if ('speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(text);
