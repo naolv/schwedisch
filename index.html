@@ -237,6 +237,9 @@
   <main id="moduleContent"></main>
 
   <script>
+    // =========================================================================
+    // MODUL-DATENBANK (5 Module)
+    // =========================================================================
     const modules = [
       {
         id: "mod-1",
@@ -260,7 +263,7 @@
           instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
           target: "Älgen äter ett äpple",
           blocks: ["äter", "Älgen", "ett äpple", "en katt"],
-          task: "🗣️ <b>Sprech- & Malaufgabe:</b> Lies diesen Satz 3x laut vor! Schreibe ihn dann ins Heft und zeichne ein kleines Bild von einem Elch dazu."
+          task: "🗣️ <b>Sprech- & Malaufgabe:</b> Lies diesen Satz 3x laut vor! Schreibe ihn danach ins Heft und zeichne ein kleines Bild von einem Elch dazu."
         },
         test: {
           question: "Was heisst 'ein Elch' auf Schwedisch?",
@@ -306,6 +309,110 @@
           icon: "🧁",
           title: "Schweden vs. Schweiz: Z'Nüni vs. Fika",
           text: "Während Schweizer Kinder Z'Nüni essen, machen Schweden 'Fika'. Am Samstag gibt es ausserdem 'Lördagsgodis': Da kaufen schwedische Kinder ihre wöchentliche Tüte Süssigkeiten!"
+        }
+      },
+      {
+        id: "mod-3",
+        title: "Modul 3: Zahlen",
+        shortTitle: "Modul 3: Zahlen 🔢",
+        tip: "💡 <b>Zahlen-Tipp:</b> Die schwedische Eins heisst <i>ett</i> oder <i>en</i>. Die Drei <i>tre</i> tönt fast wie im Deutschen!",
+        pairs: [
+          { id: 1, sv: "ett", de: "eins" },
+          { id: 2, sv: "två", de: "zwei" },
+          { id: 3, sv: "tre", de: "drei" },
+          { id: 4, sv: "fyra", de: "vier" },
+          { id: 5, sv: "fem", de: "fünf" },
+          { id: 6, sv: "har", de: "hat / habe" }
+        ],
+        writing: {
+          letter: "Ö",
+          word: "två",
+          instruction: "Spure das Ö und das Wort 'två' (zwei) nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Ich habe drei Katzen.'",
+          target: "Jag har tre katter",
+          blocks: ["har", "Jag", "tre katter", "två"],
+          task: "🔢 <b>Zähl-Challenge:</b> Schreibe den Satz ins Heft und flüstere dabei die Zahlen von 1 bis 5 laut auf Schwedisch!"
+        },
+        test: {
+          question: "Was heisst 'zwei' auf Schwedisch?",
+          correct: "två",
+          options: ["tre", "två", "fem"]
+        },
+        fact: {
+          icon: "🔢",
+          title: "Zahlen auf Schwedisch",
+          text: "In Schweden zählt man ganz ähnlich wie auf Deutsch. Probier mal: Ett, två, tre, fyra, fem!"
+        }
+      },
+      {
+        id: "mod-4",
+        title: "Modul 4: Farben",
+        shortTitle: "Modul 4: Farben 🎨",
+        tip: "💡 <b>Farben-Tipp:</b> Schweden ist bekannt für seine gelb-blaue Flagge (<i>gul och blå</i>) und die roten Häuser (<i>röd</i>).",
+        pairs: [
+          { id: 1, sv: "blå", de: "blau" },
+          { id: 2, sv: "gul", de: "gelb" },
+          { id: 3, sv: "röd", de: "rot" },
+          { id: 4, sv: "grön", de: "grün" },
+          { id: 5, sv: "vit", de: "weiss" },
+          { id: 6, sv: "är", de: "ist / sind" }
+        ],
+        writing: {
+          letter: "A",
+          word: "blå",
+          instruction: "Spure den Buchstaben A und das Wort 'blå' (blau) nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Das Haus ist rot.'",
+          target: "Huset är rött",
+          blocks: ["är", "Huset", "rött", "blå"],
+          task: "🎨 <b>Farben-Malaufgabe:</b> Schreibe 'Huset är rött' ins Heft und male das Haus passend in roter Farbe an."
+        },
+        test: {
+          question: "Was heisst 'blau' auf Schwedisch?",
+          correct: "blå",
+          options: ["gul", "blå", "röd"]
+        },
+        fact: {
+          icon: "🎨",
+          title: "Schwedenrot (Faluröd)",
+          text: "Die typischen roten Häuser in Schweden haben eine ganz besondere Farbe aus einer alten Kupfermine in Falun."
+        }
+      },
+      {
+        id: "mod-5",
+        title: "Modul 5: Familie", shortTitle: "Modul 5: Familie 👨‍👩‍👧",
+        tip: "💡 <b>Familien-Tipp:</b> Auf Schwedisch unterscheidet man oft genau: <i>mamma</i> (Mama) und <i>pappa</i> (Papa).",
+        pairs: [
+          { id: 1, sv: "mamma", de: "Mama" },
+          { id: 2, sv: "pappa", de: "Papa" },
+          { id: 3, sv: "bror", de: "Bruder" },
+          { id: 4, sv: "syster", de: "Schwester" },
+          { id: 5, sv: "barn", de: "Kind / Kinder" },
+          { id: 6, sv: "älskar", de: "liebt" }
+        ],
+        writing: {
+          letter: "M",
+          word: "mamma",
+          instruction: "Spure das M und das Wort 'mamma' nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Ich liebe meine Mama.'",
+          target: "Jag älskar min mamma",
+          blocks: ["älskar", "Jag", "min mamma", "pappa"],
+          task: "❤️ <b>Lese-Auftrag:</b> Schreibe den Satz ins Heft und lies ihn anschliessend deiner Familie laut vor!"
+        },
+        test: {
+          question: "Was heisst 'Schwester' auf Schwedisch?",
+          correct: "syster",
+          options: ["syster", "bror", "mamma"]
+        },
+        fact: {
+          icon: "🇸🇪",
+          title: "Schwedische Namen",
+          text: "Viele schwedische Nachnamen enden auf '-sson', zum Beispiel Karlsson oder Svensson!"
         }
       }
     ];
