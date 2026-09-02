@@ -1,264 +1,502 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sven Elchs Schwedisch-Abenteuer 🇸🇪</title>
+  <title>Sven Elchs Schwedisch-Abenteuer 🇸🇪🇨🇭</title>
   <style>
     :root {
-      --bg-color: #f0f8ff;
       --primary: #006aa7;   /* Schwedenblau */
       --secondary: #fecc00; /* Schwedengelb */
-      --text: #2c3e50;
+      --bg: #f4f9fc;
       --card-bg: #ffffff;
+      --text: #2c3e50;
+      --accent: #e74c3c;
     }
 
     body {
-      font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
-      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 20px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     header {
-      text-align: center;
       background: var(--primary);
       color: white;
       padding: 20px;
       border-radius: 15px;
       width: 100%;
       max-width: 800px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    .scoreboard {
-      font-size: 1.2rem;
+    .score-badge {
       background: var(--secondary);
       color: #000;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 20px;
+      font-weight: bold;
       display: inline-block;
       margin-top: 10px;
-      font-weight: bold;
     }
 
-    .module-nav {
+    nav {
       display: flex;
       gap: 10px;
+      margin: 20px 0;
       flex-wrap: wrap;
       justify-content: center;
-      margin: 20px 0;
       max-width: 800px;
     }
 
     .nav-btn {
       background: white;
-      border: 3px solid var(--primary);
+      border: 2px solid var(--primary);
       color: var(--primary);
-      padding: 10px 20px;
-      border-radius: 25px;
-      cursor: pointer;
-      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 20px;
       font-weight: bold;
-      transition: all 0.2s ease;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .nav-btn:hover, .nav-btn.active {
+    .nav-btn.active, .nav-btn:hover {
       background: var(--primary);
       color: white;
-      transform: scale(1.05);
     }
 
     main {
+      background: var(--card-bg);
       width: 100%;
       max-width: 800px;
-      background: var(--card-bg);
       padding: 25px;
       border-radius: 20px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      min-height: 300px;
+      box-sizing: border-box;
     }
 
-    .card-grid {
+    .section-block {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed #eee;
+    }
+
+    .tip-box {
+      background: #eef7fc;
+      border-left: 5px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 20px;
+    }
+
+    /* Vokabelkarten */
+    .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
     }
 
-    .vocal-card {
-      background: #f9f9f9;
-      border: 2px solid #e0e0e0;
+    .vocab-card {
+      background: #fafafa;
+      border: 2px solid #eaeeef;
       border-radius: 12px;
-      padding: 15px;
+      padding: 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s;
+      transition: transform 0.1s;
     }
 
-    .vocal-card:hover {
-      transform: translateY(-5px);
+    .vocab-card:hover {
+      transform: translateY(-3px);
       border-color: var(--secondary);
     }
 
-    .vocal-card .swedish {
-      font-size: 1.4rem;
+    .vocab-card .sv { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+    .vocab-card .de { font-size: 0.9rem; color: #666; }
+
+    /* Canvas / Schreiben */
+    .canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    canvas {
+      background: white;
+      border: 2px dashed var(--primary);
+      border-radius: 8px;
+      touch-action: none; /* Verhindert Scrollen beim Schreiben auf Tablets */
+      cursor: crosshair;
+    }
+
+    .canvas-tools { display: flex; gap: 10px; }
+
+    /* Satzbaukasten */
+    .builder-area {
+      background: #fdfaf0;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #f0e6c8;
+    }
+
+    .drop-zone {
+      min-height: 45px;
+      background: white;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 5px 10px;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .word-blocks { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .block-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
       font-weight: bold;
-      color: var(--primary);
+      cursor: pointer;
     }
 
-    .vocal-card .german {
+    .input-gap {
+      padding: 8px;
       font-size: 1rem;
-      color: #666;
-      margin-top: 5px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      width: 140px;
     }
 
-    .speaker-icon {
-      font-size: 1.2rem;
-      margin-top: 8px;
+    .char-btn {
+      background: var(--secondary);
+      border: none;
+      padding: 6px 10px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Schweden-Fakt */
+    .fact-box {
+      background: #fff8e7;
+      border: 2px solid var(--secondary);
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .fact-icon { font-size: 2.5rem; }
+
+    .action-btn {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🇸🇪 Sven Elchs Schwedisch-Abenteuer</h1>
-    <div class="scoreboard">Gefundene Zimtschnecken: <span id="score">0</span> 🧁</div>
+    <h1>🇸🇪 Sven Elchs Schwedisch-Abenteuer 🇨🇭</h1>
+    <div class="score-badge">Gefundene Zimtschnecken: <span id="score">0</span> 🧁</div>
   </header>
 
-  <nav class="module-nav" id="moduleNav"></nav>
+  <nav id="moduleNav"></nav>
 
-  <main id="moduleContent">
-    </main>
+  <main id="moduleContent"></main>
 
   <script>
     // =========================================================================
-    // MODUL-DATENBANK (Hier einfach neue Module unten anhängen!)
+    // MODUL-DATENBANK (Hier können beliebig neue Module angehängt werden!)
     // =========================================================================
     const modules = [
       {
-        id: "module-1",
-        title: "🐾 Modul 1: Tiere (Djur)",
-        description: "Klicke auf eine Karte, um die Aussprache zu hören!",
-        cards: [
-          { swedish: "En hund", german: "Ein Hund" },
-          { swedish: "En katt", german: "Eine Katze" },
-          { swedish: "En älg", german: "Ein Elch" },
-          { swedish: "En björn", german: "Ein Bär" }
-        ]
-      },
-      {
-        id: "module-2",
-        title: "🍎 Modul 2: Essen (Mat)",
-        description: "Leckere schwedische Wörter für den Hunger!",
-        cards: [
-          { swedish: "Ett äpple", german: "Ein Apfel" },
-          { swedish: "En kanelbulle", german: "Eine Zimtschnecke" },
-          { swedish: "En glass", german: "Ein Eis" },
-          { swedish: "Mjölk", german: "Milch" }
-        ]
-      },
-      {
-        id: "module-3",
-        title: "🎨 Modul 3: Farben (Färger)",
-        description: "Lerne die Farben auf Schwedisch!",
-        cards: [
-          { swedish: "Blå", german: "Blau" },
-          { swedish: "Gul", german: "Gelb" },
-          { swedish: "Röd", german: "Rot" },
-          { swedish: "Grön", german: "Grün" }
-        ]
-      }
-      /* HIER EINFACH NEUE MODULE ANHÄNGEN:
-        ,{
-          id: "module-4",
-          title: "🔢 Modul 4: Zahlen",
-          description: "Zählen von 1 bis 5",
-          cards: [...]
+        id: "mod-1",
+        title: "Modul 1: Tiere & Verben",
+        shortTitle: "🐾 1. Tiere",
+        tip: "💡 <b>Verben-Trick:</b> Schwedische Verben ändern sich nie je nach Person! <i>äter</i> heisst immer 'isst' oder 'fressen'. Ausserdem wird der Artikel hinten angehängt (<i>en älg</i> ➔ <i>älgen</i>).",
+        vocab: [
+          { sv: "en älg", de: "ein Elch", full: "älgen (der Elch)" },
+          { sv: "en björn", de: "ein Bär", full: "björnen (der Bär)" },
+          { sv: "en katt", de: "eine Katze", full: "katten (die Katze)" },
+          { sv: "en hund", de: "ein Hund", full: "hunden (der Hund)" },
+          { sv: "äter", de: "frisst / isst" },
+          { sv: "ser", de: "sieht" }
+        ],
+        writing: {
+          letter: "Ä",
+          word: "älg",
+          instruction: "Spure den Sonderbuchstaben Ä und das Wort 'älg' nach!"
+        },
+        builder: {
+          level: 1, // Drag / Click Blocks
+          instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
+          target: "Älgen äter ett äpple",
+          blocks: ["äter", "Älgen", "ett äpple", "en katt"]
+        },
+        fact: {
+          icon: "🫎",
+          title: "Schweden vs. Schweiz: Das Elch-Schild",
+          text: "In der Schweiz warnen Schilder vor Kühen oder Murmeltieren. In Schweden gibt es über 300'000 Elche! Das gelb-rote Elch-Warnschild ist dort das bekannteste Strassenschild."
         }
-      */
+      },
+      {
+        id: "mod-2",
+        title: "Modul 2: Fika & Essen",
+        shortTitle: "☕ 2. Fika",
+        tip: "💡 <b>Fika-Geheimnis:</b> 'Fika' ist die schwedische Gemütlichkeit mit Gebäck. 'Glass' heisst auf Schwedisch 'Eis' (nicht Trinkglas)!",
+        vocab: [
+          { sv: "en kanelbulle", de: "eine Zimtschnecke" },
+          { sv: "ett äpple", de: "ein Apfel" },
+          { sv: "en glass", de: "ein Eis" },
+          { sv: "mjölk", de: "Milch" },
+          { sv: "tycker om", de: "mag / hat gerne" },
+          { sv: "dricker", de: "trinkt" }
+        ],
+        writing: {
+          letter: "Å",
+          word: "fika",
+          instruction: "Spure das Å (mit dem Kringel) und das Wort 'fika' nach!"
+        },
+        builder: {
+          level: 2, // Lückentext mit virtuellen Tasten
+          instruction: "Ergänze das fehlende Verb (Tipp: mag / hat gerne = tycker om):",
+          prefix: "Jag ",
+          suffix: " kanelbullar.",
+          answer: "tycker om"
+        },
+        fact: {
+          icon: "🧁",
+          title: "Schweden vs. Schweiz: Z'Nüni vs. Fika",
+          text: "Während Schweizer Kinder Z'Nüni essen, machen Schweden 'Fika'. Am Samstag gibt es ausserdem 'Lördagsgodis': Da kaufen schwedische Kinder ihre wöchentliche Tüte Süssigkeiten!"
+        }
+      }
     ];
 
-    // Status-Variablen
-    let score = 0;
-    const clickedCards = new Set();
+    let currentScore = 0;
+    let canvas, ctx, isDrawing = false;
 
-    // =========================================================================
-    // LOGIK FÜR DAS DYNAMISCHE LADEN
-    // =========================================================================
     function init() {
       renderNav();
-      loadModule(modules[0].id); // Lade das erste Modul standardmäßig
+      loadModule(modules[0].id);
     }
 
-    // Navigation aufbauen
     function renderNav() {
-      const navContainer = document.getElementById("moduleNav");
-      navContainer.innerHTML = "";
-
-      modules.forEach((mod, index) => {
+      const nav = document.getElementById("moduleNav");
+      nav.innerHTML = "";
+      modules.forEach((mod, idx) => {
         const btn = document.createElement("button");
-        btn.className = `nav-btn ${index === 0 ? 'active' : ''}`;
-        btn.innerText = mod.title.split(":")[0]; // Kurztitel für den Button
+        btn.className = `nav-btn ${idx === 0 ? 'active' : ''}`;
+        btn.innerText = mod.shortTitle;
         btn.onclick = () => {
           document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           loadModule(mod.id);
         };
-        navContainer.appendChild(btn);
+        nav.appendChild(btn);
       });
     }
 
-    // Modul-Inhalt anzeigen
-    function loadModule(moduleId) {
-      const module = modules.find(m => m.id === moduleId);
-      const contentContainer = document.getElementById("moduleContent");
-
-      if (!module) return;
+    function loadModule(modId) {
+      const mod = modules.find(m => m.id === modId);
+      const container = document.getElementById("moduleContent");
 
       let html = `
-        <h2>${module.title}</h2>
-        <p>${module.description}</p>
-        <div class="card-grid">
+        <h2>${mod.title}</h2>
+        <div class="tip-box">${mod.tip}</div>
+
+        <div class="section-block">
+          <h3>1. 🔊 Vokabeln hören & lernen</h3>
+          <div class="vocab-grid">
+            ${mod.vocab.map(v => `
+              <div class="vocab-card" onclick="speak('${v.sv}')">
+                <div class="sv">${v.sv}</div>
+                <div class="de">${v.de}</div>
+                ${v.full ? `<div class="de" style="font-size:0.75rem; margin-top:4px;"><b>${v.full}</b></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>2. ✍️ Schreib-Werkstatt</h3>
+          <p>${mod.writing.instruction}</p>
+          <div class="canvas-container">
+            <canvas id="writeCanvas" width="320" height="120"></canvas>
+            <div class="canvas-tools">
+              <button class="action-btn" style="background:#7f8c8d;" onclick="clearCanvas('${mod.writing.letter} / ${mod.writing.word}')">Löschen</button>
+              <button class="action-btn" onclick="addScore(1)">Fertig! 🧁</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>3. 🧩 Satz-Baukasten</h3>
+          <p>${mod.builder.instruction}</p>
+          <div class="builder-area">
+            ${renderBuilder(mod.builder)}
+          </div>
+        </div>
+
+        <div class="section-block" style="border-bottom:none;">
+          <h3>4. 🇨🇭 vs 🇸🇪 Schweden-Häppchen</h3>
+          <div class="fact-box">
+            <div class="fact-icon">${mod.fact.icon}</div>
+            <div>
+              <strong>${mod.fact.title}</strong>
+              <p style="margin:5px 0 0 0; font-size:0.95rem;">${mod.fact.text}</p>
+            </div>
+          </div>
+        </div>
       `;
 
-      module.cards.forEach((card, index) => {
-        const cardKey = `${moduleId}-${index}`;
-        html += `
-          <div class="vocal-card" onclick="speak('${card.swedish}', '${cardKey}')">
-            <div class="swedish">${card.swedish}</div>
-            <div class="german">${card.german}</div>
-            <div class="speaker-icon">🔊</div>
+      container.innerHTML = html;
+      setupCanvas(`${mod.writing.letter} / ${mod.writing.word}`);
+    }
+
+    // Canvas Einrichten für Maus & Touch
+    function setupCanvas(guideText) {
+      canvas = document.getElementById("writeCanvas");
+      ctx = canvas.getContext("2d");
+      clearCanvas(guideText);
+
+      // Event-Listener Maus
+      canvas.addEventListener("mousedown", startDrawing);
+      canvas.addEventListener("mousemove", draw);
+      canvas.addEventListener("mouseup", stopDrawing);
+
+      // Event-Listener Touchscreen (Tablets)
+      canvas.addEventListener("touchstart", (e) => { startDrawing(e.touches[0]); e.preventDefault(); });
+      canvas.addEventListener("touchmove", (e) => { draw(e.touches[0]); e.preventDefault(); });
+      canvas.addEventListener("touchend", stopDrawing);
+    }
+
+    function clearCanvas(guideText) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 42px sans-serif";
+      ctx.fillStyle = "#e0e0e0";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(guideText, canvas.width / 2, canvas.height / 2);
+
+      ctx.strokeStyle = "#006aa7";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.stroke();
+    }
+
+    function stopDrawing() { isDrawing = false; }
+
+    // Satzbaukasten Renderer
+    function renderBuilder(b) {
+      if (b.level === 1) {
+        return `
+          <div class="drop-zone" id="dropZone"></div>
+          <div class="word-blocks">
+            ${b.blocks.map(w => `<button class="block-btn" onclick="addBlock('${w}')">${w}</button>`).join('')}
+            <button class="action-btn" style="background:#e74c3c;" onclick="resetBlocks()">Reset</button>
+            <button class="action-btn" onclick="checkSentence('${b.target}')">Prüfen</button>
           </div>
         `;
-      });
-
-      html += `</div>`;
-      contentContainer.innerHTML = html;
+      } else if (b.level === 2) {
+        return `
+          <div style="font-size:1.1rem; margin-bottom:10px;">
+            ${b.prefix} <input type="text" id="gapInput" class="input-gap"> ${b.suffix}
+          </div>
+          <div style="margin-bottom:10px;">
+            Tastatur-Hilfe: 
+            <button class="char-btn" onclick="insertChar('å')">å</button>
+            <button class="char-btn" onclick="insertChar('ä')">ä</button>
+            <button class="char-btn" onclick="insertChar('ö')">ö</button>
+          </div>
+          <button class="action-btn" onclick="checkGap('${b.answer}')">Prüfen</button>
+        `;
+      }
     }
 
-    // Sprachausgabe (Web Speech API) & Punkte-System
-    function speak(text, cardKey) {
-      // 1. Audio abspielen
+    // Block-Logik Level 1
+    let selectedBlocks = [];
+    function addBlock(word) {
+      selectedBlocks.push(word);
+      document.getElementById("dropZone").innerText = selectedBlocks.join(" ");
+    }
+    function resetBlocks() {
+      selectedBlocks = [];
+      document.getElementById("dropZone").innerText = "";
+    }
+    function checkSentence(target) {
+      if (selectedBlocks.join(" ") === target) {
+        alert("Bra! (Gut gemacht!) ✨ +1 Zimtschnecke");
+        addScore(1);
+      } else {
+        alert("Fast! Versuch es noch einmal.");
+      }
+    }
+
+    // Gap-Logik Level 2
+    function insertChar(char) {
+      const input = document.getElementById("gapInput");
+      input.value += char;
+      input.focus();
+    }
+    function checkGap(correct) {
+      const val = document.getElementById("gapInput").value.trim().toLowerCase();
+      if (val === correct.toLowerCase()) {
+        alert("Jättebra! (Super!) ✨ +1 Zimtschnecke");
+        addScore(1);
+      } else {
+        alert(`Leider nicht ganz. Richtig wäre: ${correct}`);
+      }
+    }
+
+    // Audio & Punkte
+    function speak(text) {
       if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'sv-SE'; // Schwedisch
-        window.speechSynthesis.speak(utterance);
-      }
-
-      // 2. Belohnungssystem (Zimtschnecken sammeln)
-      if (!clickedCards.has(cardKey)) {
-        clickedCards.add(cardKey);
-        score += 1;
-        document.getElementById("score").innerText = score;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'sv-SE';
+        window.speechSynthesis.speak(u);
       }
     }
 
-    // Starten, sobald die Seite geladen ist
+    function addScore(n) {
+      currentScore += n;
+      document.getElementById("score").innerText = currentScore;
+    }
+
     window.onload = init;
   </script>
 </body>
