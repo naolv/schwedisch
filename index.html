@@ -15,7 +15,7 @@
     }
 
     body {
-      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Verdana', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       margin: 0;
@@ -61,12 +61,13 @@
       background: white;
       border: 3px solid var(--primary);
       color: var(--primary);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 20px;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s;
       font-family: inherit;
+      font-size: 0.95rem;
     }
 
     .nav-btn.active, .nav-btn:hover {
@@ -99,7 +100,7 @@
       margin-bottom: 20px;
     }
 
-    /* Schulheft-Box für Zusatztipp */
+    /* Schulheft-Box */
     .notebook-box {
       background: #eef9f1;
       border: 2px solid var(--success);
@@ -234,13 +235,13 @@
 
   <script>
     // =========================================================================
-    // MODUL-DATENBANK (Beliebig erweiterbar!)
+    // MODUL-DATENBANK (5 Module)
     // =========================================================================
     const modules = [
       {
         id: "mod-1",
         title: "Modul 1: Tiere & Verben",
-        shortTitle: "🐾 1. Tiere",
+        shortTitle: "Modul 1: Tiere 🐾",
         tip: "💡 <b>Verben-Trick:</b> Schwedische Verben ändern sich nie! <i>äter</i> heisst immer 'isst' oder 'fressen'. Ausserdem steht der Artikel hinten (<i>en älg</i> ➔ <i>älgen</i>).",
         pairs: [
           { id: 1, sv: "en älg", de: "ein Elch" },
@@ -269,7 +270,7 @@
       {
         id: "mod-2",
         title: "Modul 2: Fika & Essen",
-        shortTitle: "☕ 2. Fika",
+        shortTitle: "Modul 2: Fika ☕",
         tip: "💡 <b>Fika-Geheimnis:</b> 'Fika' ist die schwedische Gemütlichkeit mit Gebäck. 'Glass' heisst auf Schwedisch 'Eis' (nicht Trinkglas)!",
         pairs: [
           { id: 1, sv: "en kanelbulle", de: "eine Zimtschnecke" },
@@ -293,6 +294,93 @@
           icon: "🧁",
           title: "Schweden vs. Schweiz: Z'Nüni vs. Fika",
           text: "Während Schweizer Kinder Z'Nüni essen, machen Schweden 'Fika'. Am Samstag gibt es ausserdem 'Lördagsgodis': Da kaufen schwedische Kinder ihre wöchentliche Tüte Süssigkeiten!"
+        }
+      },
+      {
+        id: "mod-3",
+        title: "Modul 3: Zahlen",
+        shortTitle: "Modul 3: Zahlen 🔢",
+        tip: "💡 <b>Zahlen-Tipp:</b> Die schwedische Eins heisst <i>ett</i> oder <i>en</i>. Die Drei <i>tre</i> tönt fast wie im Deutschen!",
+        pairs: [
+          { id: 1, sv: "ett", de: "eins" },
+          { id: 2, sv: "två", de: "zwei" },
+          { id: 3, sv: "tre", de: "drei" },
+          { id: 4, sv: "fyra", de: "vier" },
+          { id: 5, sv: "fem", de: "fünf" },
+          { id: 6, sv: "har", de: "hat / habe" }
+        ],
+        writing: {
+          letter: "Ö",
+          word: "två",
+          instruction: "Spure das Ö und das Wort 'två' (zwei) nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Ich habe drei Katzen.'",
+          target: "Jag har tre katter",
+          blocks: ["har", "Jag", "tre katter", "två"]
+        },
+        fact: {
+          icon: "🔢",
+          title: "Zahlen auf Schwedisch",
+          text: "In Schweden zählt man ganz ähnlich wie auf Deutsch. Probier mal: Ett, två, tre, fyra, fem!"
+        }
+      },
+      {
+        id: "mod-4",
+        title: "Modul 4: Farben",
+        shortTitle: "Modul 4: Farben 🎨",
+        tip: "💡 <b>Farben-Tipp:</b> Schweden ist bekannt für seine gelb-blaue Flagge (<i>gul och blå</i>) und die roten Häuser (<i>röd</i>).",
+        pairs: [
+          { id: 1, sv: "blå", de: "blau" },
+          { id: 2, sv: "gul", de: "gelb" },
+          { id: 3, sv: "röd", de: "rot" },
+          { id: 4, sv: "grön", de: "grün" },
+          { id: 5, sv: "vit", de: "weiss" },
+          { id: 6, sv: "är", de: "ist / sind" }
+        ],
+        writing: {
+          letter: "A",
+          word: "blå",
+          instruction: "Spure den Buchstaben A und das Wort 'blå' (blau) nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Das Haus ist rot.'",
+          target: "Huset är rött",
+          blocks: ["är", "Huset", "rött", "blå"]
+        },
+        fact: {
+          icon: "🎨",
+          title: "Schwedenrot (Faluröd)",
+          text: "Die typischen roten Häuser in Schweden haben eine ganz besondere Farbe aus einer altem Kupfermine in Falun."
+        }
+      },
+      {
+        id: "mod-5",
+        title: "Modul 5: Familie",
+        shortTitle: "Modul 5: Familie 👨‍👩‍👧",
+        tip: "💡 <b>Familien-Tipp:</b> Auf Schwedisch unterscheidet man oft genau: <i>mamma</i> (Mama) und <i>pappa</i> (Papa).",
+        pairs: [
+          { id: 1, sv: "mamma", de: "Mama" },
+          { id: 2, sv: "pappa", de: "Papa" },
+          { id: 3, sv: "bror", de: "Bruder" },
+          { id: 4, sv: "syster", de: "Schwester" },
+          { id: 5, sv: "barn", de: "Kind / Kinder" },
+          { id: 6, sv: "älskar", de: "liebt" }
+        ],
+        writing: {
+          letter: "M",
+          word: "mamma",
+          instruction: "Spure das M und das Wort 'mamma' nach!"
+        },
+        builder: {
+          instruction: "Baue den Satz: 'Ich liebe meine Mama.'",
+          target: "Jag älskar min mamma",
+          blocks: ["älskar", "Jag", "min mamma", "pappa"]
+        },
+        fact: {
+          icon: "🇸🇪",
+          title: "Schwedische Namen",
+          text: "Vielem schwedischen Nachnamen enden auf '-sson', zum Beispiel Karlsson oder Svensson!"
         }
       }
     ];
@@ -441,7 +529,7 @@
     }
 
     // =========================================================================
-    // CANVAS-LOGIK MIT DRUCK-GRUNDSCHRIFT (Einstöckiges a)
+    // CANVAS-LOGIK MIT SCHULSCHRIFT (Einstöckiges a)
     // =========================================================================
     function setupCanvas(guideText) {
       canvas = document.getElementById("writeCanvas");
@@ -459,7 +547,6 @@
 
     function clearCanvas(guideText) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // 'Comic Sans MS' und 'Chalkboard SE' nutzen das einstöckige 'a' (Schulschrift)
       ctx.font = "bold 42px 'Comic Sans MS', 'Chalkboard SE', 'Verdana', sans-serif";
       ctx.fillStyle = "#d0d7de";
       ctx.textAlign = "center";
