@@ -153,6 +153,14 @@
       border-radius: 8px;
       touch-action: none;
       cursor: crosshair;
+      max-width: 100%;
+    }
+
+    .canvas-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .builder-area {
@@ -160,6 +168,24 @@
       padding: 15px;
       border-radius: 12px;
       border: 1px solid #f0e6c8;
+    }
+
+    .builder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
 
     .drop-zone {
@@ -175,9 +201,10 @@
       flex-wrap: wrap;
       font-weight: bold;
       color: var(--primary);
+      font-size: 1.05rem;
     }
 
-    .word-blocks { display: flex; gap: 8px; flex-wrap: wrap; }
+    .word-blocks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .block-btn {
       background: var(--primary);
@@ -199,6 +226,23 @@
       font-weight: bold;
       cursor: pointer;
       font-family: inherit;
+    }
+
+    .speak-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .builder-feedback {
+      margin-top: 12px;
+      font-weight: bold;
+      min-height: 24px;
     }
 
     .quiz-box {
@@ -240,7 +284,7 @@
 
   <script>
     // =========================================================================
-    // MODUL-DATENBANK (12 Module mit Spiralcurriculum)
+    // MODUL-DATENBANK (12 Module mit Satzteil-Spuren & Mehrstufen-Satzbau)
     // =========================================================================
     const modules = [
       {
@@ -257,16 +301,22 @@
           { id: 6, sv: "ser", de: "sieht" }
         ],
         writing: {
-          letter: "Ä",
-          word: "älg",
-          instruction: "Spure den Sonderbuchstaben Ä und das Wort 'älg' nach!"
+          phrases: ["en älg äter", "en björn ser"],
+          instruction: "Spure die zwei Satzteile mit dem Sonderbuchstaben Ä nach und hör sie dir an!"
         },
-        builder: {
-          instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
-          target: "Älgen äter ett äpple",
-          blocks: ["äter", "Älgen", "ett äpple", "en katt"],
-          task: "🗣️ <b>Sprech- & Malaufgabe:</b> Lies diesen Satz 3x laut vor! Schreibe ihn danach ins Heft und zeichne ein kleines Bild von einem Elch dazu."
-        },
+        builders: [
+          {
+            instruction: "Baue den Satz: 'Der Elch frisst einen Apfel.'",
+            target: "Älgen äter ett äpple",
+            blocks: ["äter", "Älgen", "ett äpple", "en katt"]
+          },
+          {
+            instruction: "Baue den Satz: 'Der Bär sieht einen Hund.'",
+            target: "Björnen ser en hund",
+            blocks: ["ser", "Björnen", "en hund", "äter"]
+          }
+        ],
+        notebookTask: "🗣️ <b>Sprech- & Malaufgabe:</b> Lies beide Sätze 3x laut vor! Schreibe sie danach ins Heft und zeichne einen Elch oder Bären dazu.",
         test: {
           question: "Was heisst 'ein Elch' auf Schwedisch?",
           correct: "en älg",
@@ -292,16 +342,22 @@
           { id: 6, sv: "dricker", de: "trinkt" }
         ],
         writing: {
-          letter: "Å",
-          word: "fika",
-          instruction: "Spure das Å (mit dem Kringel) und das Wort 'fika' nach!"
+          phrases: ["dricker mjölk", "äter en glass"],
+          instruction: "Spure die beiden Essens-Satzteile nach und sprich sie beim Anhören nach!"
         },
-        builder: {
-          instruction: "Baue den Satz: 'Ich mag Zimtschnecken.'",
-          target: "Jag tycker om kanelbullar",
-          blocks: ["tycker om", "Jag", "kanelbullar", "dricker"],
-          task: "✍️ <b>Übersetzungs-Check:</b> Schreibe den Satz ins Heft und schreibe auf Deutsch darunter, was er bedeutet."
-        },
+        builders: [
+          {
+            instruction: "Baue den Satz: 'Ich mag Zimtschnecken.'",
+            target: "Jag tycker om kanelbullar",
+            blocks: ["tycker om", "Jag", "kanelbullar", "dricker"]
+          },
+          {
+            instruction: "Baue den Satz: 'Die Katze trinkt Milch.'",
+            target: "Katten dricker mjölk",
+            blocks: ["dricker", "Katten", "mjölk", "ett äpple"]
+          }
+        ],
+        notebookTask: "✍️ <b>Übersetzungs-Check:</b> Schreibe die gebauten Sätze ins Heft und schreibe auf Deutsch darunter, was sie bedeuten.",
         test: {
           question: "Was heisst 'eine Zimtschnecke'?",
           correct: "en kanelbulle",
@@ -327,16 +383,22 @@
           { id: 6, sv: "har", de: "hat / habe" }
         ],
         writing: {
-          letter: "Ö",
-          word: "två",
-          instruction: "Spure das Ö und das Wort 'två' (zwei) nach!"
+          phrases: ["två hundar", "tre katter"],
+          instruction: "Spure diese Zahlen-Kombinationen mit Å und Ä nach!"
         },
-        builder: {
-          instruction: "Baue den Satz: 'Ich habe drei Katzen.'",
-          target: "Jag har tre katter",
-          blocks: ["har", "Jag", "tre katter", "två"],
-          task: "🔢 <b>Zähl-Challenge:</b> Schreibe den Satz ins Heft und flüstere dabei die Zahlen von 1 bis 5 laut auf Schwedisch!"
-        },
+        builders: [
+          {
+            instruction: "Baue den Satz: 'Ich habe drei Katzen.'",
+            target: "Jag har tre katter",
+            blocks: ["har", "Jag", "tre katter", "två"]
+          },
+          {
+            instruction: "Baue den Satz: 'Der Elch frisst fünf Äpfel.'",
+            target: "Älgen äter fem äpplen",
+            blocks: ["äter", "Älgen", "fem äpplen", "fyra"]
+          }
+        ],
+        notebookTask: "🔢 <b>Zähl-Challenge:</b> Schreibe die Sätze ins Heft und zähle dabei von 1 bis 5 laut auf Schwedisch: <i>ett, två, tre, fyra, fem!</i>",
         test: {
           question: "Was heisst 'zwei' auf Schwedisch?",
           correct: "två",
@@ -362,16 +424,22 @@
           { id: 6, sv: "är", de: "ist / sind" }
         ],
         writing: {
-          letter: "A",
-          word: "blå",
-          instruction: "Spure den Buchstaben A und das Wort 'blå' (blau) nach!"
+          phrases: ["gul och blå", "röd och vit"],
+          instruction: "Spure die zwei Farbkombinationen (Flagge von Schweden & Schweiz!) nach!"
         },
-        builder: {
-          instruction: "Baue den Satz: 'Das Haus ist rot.'",
-          target: "Huset är rött",
-          blocks: ["är", "Huset", "rött", "blå"],
-          task: "🎨 <b>Farben-Malaufgabe:</b> Schreibe 'Huset är rött' ins Heft und male das Haus passend in roter Farbe an."
-        },
+        builders: [
+          {
+            instruction: "Baue den Satz: 'Das Haus ist rot.'",
+            target: "Huset är rött",
+            blocks: ["är", "Huset", "rött", "blå"]
+          },
+          {
+            instruction: "Baue den Satz: 'Der Apfel ist grün.'",
+            target: "Äpplet är grönt",
+            blocks: ["är", "Äpplet", "grönt", "gul"]
+          }
+        ],
+        notebookTask: "🎨 <b>Farben-Malaufgabe:</b> Schreibe beide Sätze ins Heft und male ein rotes Haus und einen grünen Apfel dazu.",
         test: {
           question: "Was heisst 'blau' auf Schwedisch?",
           correct: "blå",
@@ -387,7 +455,7 @@
         id: "mod-5",
         title: "Modul 5: Familie",
         shortTitle: "5: Familie 👨‍👩‍👧",
-        tip: "💡 <b>Familien-Tipp:</b> Auf Schwedisch unterscheidet man oft genau: <i>mamma</i> (Mama) und <i>pappa</i> (Papa).",
+        tip: "💡 <b>Familien-Tipp:</b> Auf Schwedisch unterscheidet man genau: <i>mamma</i> (Mama) und <i>pappa</i> (Papa). Ab hier baust du immer 2 bis 3 Sätze!",
         pairs: [
           { id: 1, sv: "mamma", de: "Mama" },
           { id: 2, sv: "pappa", de: "Papa" },
@@ -397,16 +465,22 @@
           { id: 6, sv: "älskar", de: "liebt" }
         ],
         writing: {
-          letter: "M",
-          word: "mamma",
-          instruction: "Spure das M und das Wort 'mamma' nach!"
+          phrases: ["min mamma", "min bror och syster"],
+          instruction: "Spure diese Familien-Ausdrücke nach und sprich sie nach!"
         },
-        builder: {
-          instruction: "Baue den Satz: 'Ich liebe meine Mama.'",
-          target: "Jag älskar min mamma",
-          blocks: ["älskar", "Jag", "min mamma", "pappa"],
-          task: "❤️ <b>Lese-Auftrag:</b> Schreibe den Satz ins Heft und lies ihn anschliessend deiner Familie laut vor!"
-        },
+        builders: [
+          {
+            instruction: "Satz 1: 'Ich liebe meine Mama.'",
+            target: "Jag älskar min mamma",
+            blocks: ["älskar", "Jag", "min mamma", "pappa"]
+          },
+          {
+            instruction: "Satz 2: 'Mein Bruder mag Eis.'",
+            target: "Min bror tycker om glass",
+            blocks: ["tycker om", "Min bror", "glass", "mjölk"]
+          }
+        ],
+        notebookTask: "❤️ <b>Lese-Auftrag:</b> Schreibe beide Sätze ins Heft und lies sie deiner Familie laut vor!",
         test: {
           question: "Was heisst 'Schwester' auf Schwedisch?",
           correct: "syster",
@@ -432,16 +506,27 @@
           { id: 6, sv: "vit", de: "weiss (🔄 Mod. 4)" }
         ],
         writing: {
-          letter: "J",
-          word: "God jul",
-          instruction: "Spure das J und den Weihnachtswunsch 'God jul' nach!"
+          phrases: ["God jul!", "en grön julgran"],
+          instruction: "Spure den Weihnachtswunsch und den grünen Weihnachtsbaum nach!"
         },
-        builder: {
-          instruction: "Verbinde Modul 3 & 6: 'Der Weihnachtsmann hat drei Geschenke.'",
-          target: "Jultomten har tre julklappar",
-          blocks: ["har", "Jultomten", "tre julklappar", "snö"],
-          task: "🎄 <b>Weihnachtskarten-Werkstatt:</b> Schreibe 'God jul!' und 'Snön är vit' (Der Schnee ist weiss) ins Heft und gestalte eine Weihnachtskarte mit einem Wichtel."
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 3 & 6): 'Der Weihnachtsmann hat drei Geschenke.'",
+            target: "Jultomten har tre julklappar",
+            blocks: ["har", "Jultomten", "tre julklappar", "snö"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 4 & 6): 'Der Schnee ist weiss.'",
+            target: "Snön är vit",
+            blocks: ["är", "Snön", "vit", "röd"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 2 & 6): 'Ich mag Weihnachten.'",
+            target: "Jag tycker om jul",
+            blocks: ["tycker om", "Jag", "jul", "äter"]
+          }
+        ],
+        notebookTask: "🎄 <b>Weihnachtskarten-Werkstatt:</b> Schreibe 'God jul!' und einen deiner gebauten Sätze auf eine Weihnachtskarte und zeichne einen Wichtel dazu.",
         test: {
           question: "Was heisst 'ein Weihnachtsgeschenk' auf Schwedisch?",
           correct: "en julklapp",
@@ -467,16 +552,27 @@
           { id: 6, sv: "mjölk", de: "Milch (🔄 Mod. 2)" }
         ],
         writing: {
-          letter: "K",
-          word: "köttbullar",
-          instruction: "Spure das K und das Wort 'köttbullar' (Fleischklösschen) nach!"
+          phrases: ["goda köttbullar", "och lingonsylt"],
+          instruction: "Spure diese beiden leckeren Ausdrücke nach und achte auf das Ö!"
         },
-        builder: {
-          instruction: "Verbinde Modul 1, 2 & 7: 'Ich esse Fleischklösschen und trinke Milch.'",
-          target: "Jag äter köttbullar och dricker mjölk",
-          blocks: ["äter", "Jag", "köttbullar", "och dricker mjölk"],
-          task: "🍽️ <b>Menü-Zeichnung:</b> Schreibe 'Köttbullar är gott!' ins Heft und zeichne einen Teller mit Fleischklösschen, Kartoffelstock und roten Preiselbeeren."
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 1, 2 & 7): 'Ich esse Fleischklösschen und trinke Milch.'",
+            target: "Jag äter köttbullar och dricker mjölk",
+            blocks: ["äter", "Jag", "köttbullar", "och dricker mjölk"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 4 & 7): 'Preiselbeermarmelade ist rot und lecker.'",
+            target: "Lingonsylt är röd och god",
+            blocks: ["är", "Lingonsylt", "röd och god", "blå"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 5 & 7): 'Papa mag Kartoffelstock.'",
+            target: "Pappa tycker om potatismos",
+            blocks: ["tycker om", "Pappa", "potatismos", "har"]
+          }
+        ],
+        notebookTask: "🍽️ <b>Menü-Zeichnung:</b> Schreibe deinen Lieblingssatz ins Heft und zeichne einen Teller mit Fleischklösschen, Kartoffelstock und roten Preiselbeeren.",
         test: {
           question: "Was isst man in Schweden traditionell zu Köttbullar?",
           correct: "lingonsylt",
@@ -502,16 +598,27 @@
           { id: 6, sv: "en älg", de: "ein Elch (🔄 Mod. 1)" }
         ],
         writing: {
-          letter: "Å",
-          word: "åker",
-          instruction: "Spure das Å und das Verb 'åker' (fährt) nach!"
+          phrases: ["åker skidor", "det är kallt"],
+          instruction: "Spure die Winter-Satzteile mit Å und Ä nach!"
         },
-        builder: {
-          instruction: "Verbinde Modul 1, 2 & 6: 'Der Elch mag Schnee.'",
-          target: "Älgen tycker om snö",
-          blocks: ["tycker om", "Älgen", "snö", "skidor"],
-          task: "⛷️ <b>Sport-Satz:</b> Schreibe 'Jag åker skidor' (Ich fahre Ski) ins Heft und zeichne ein Paar Ski oder Schlittschuhe daneben."
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 1, 2 & 6): 'Der Elch mag Schnee.'",
+            target: "Älgen tycker om snö",
+            blocks: ["tycker om", "Älgen", "snö", "skidor"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 5 & 8): 'Meine Schwester fährt Schlittschuh.'",
+            target: "Min syster åker skridskor",
+            blocks: ["åker", "Min syster", "skridskor", "har"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 4 & 8): 'Das Eis ist kalt und weiss.'",
+            target: "Isen är kall och vit",
+            blocks: ["är", "Isen", "kall och vit", "gul"]
+          }
+        ],
+        notebookTask: "⛷️ <b>Sport-Satz:</b> Schreibe 'Jag åker skidor' (Ich fahre Ski) ins Heft und zeichne ein Paar Ski oder Schlittschuhe daneben.",
         test: {
           question: "Was heisst 'Schlittschuhe' auf Schwedisch?",
           correct: "skridskor",
@@ -537,16 +644,27 @@
           { id: 6, sv: "syster", de: "Schwester (🔄 Mod. 5)" }
         ],
         writing: {
-          letter: "H",
-          word: "Hej då",
-          instruction: "Spure das H und 'Hej då' (Tschüss) nach!"
+          phrases: ["Hej! Hur mår du?", "Tack och hej då!"],
+          instruction: "Spure diesen kleinen Mini-Dialog nach und übe die Betonung!"
         },
-        builder: {
-          instruction: "Verbinde Modul 5 & 9: 'Hallo! Meine Schwester heisst Pippi.'",
-          target: "Hej! Min syster heter Pippi",
-          blocks: ["Min syster", "Hej!", "heter Pippi", "Tack!"],
-          task: "💬 <b>Vorstellungs-Runde:</b> Schreibe 'Hej! Jag heter [dein Name].' ins Heft und stell dich deiner Familie auf Schwedisch vor!"
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 5 & 9): 'Hallo! Meine Schwester heisst Pippi.'",
+            target: "Hej! Min syster heter Pippi",
+            blocks: ["Min syster", "Hej!", "heter Pippi", "Tack!"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 3 & 9): 'Ich habe zwei Hunde.'",
+            target: "Jag har två hundar",
+            blocks: ["har", "Jag", "två hundar", "tre"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 2 & 9): 'Danke, die Zimtschnecke ist lecker!'",
+            target: "Tack, kanelbullen är god!",
+            blocks: ["kanelbullen", "Tack,", "är god!", "mjölk"]
+          }
+        ],
+        notebookTask: "💬 <b>Vorstellungs-Runde:</b> Schreibe 'Hej! Jag heter [dein Name].' ins Heft und stell dich deiner Familie auf Schwedisch vor!",
         test: {
           question: "Wie bedankt man sich auf Schwedisch?",
           correct: "Tack!",
@@ -572,16 +690,27 @@
           { id: 6, sv: "gul", de: "gelb (🔄 Mod. 4)" }
         ],
         writing: {
-          letter: "S",
-          word: "sol",
-          instruction: "Spure das S und das Wort 'sol' (Sonne) nach!"
+          phrases: ["sol och sommar", "snö och vinter"],
+          instruction: "Spure die zwei Jahreszeiten-Paare nach!"
         },
-        builder: {
-          instruction: "Verbinde Modul 4 & 10: 'Die Sonne ist gelb und warm.'",
-          target: "Solen är gul och varm",
-          blocks: ["är", "Solen", "gul och varm", "regn"],
-          task: "☀️ <b>Wetter-Bericht:</b> Schreibe 'Solen är gul' ins Heft und zeichne eine strahlende schwedische Sommersonne dazu."
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 4 & 10): 'Die Sonne ist gelb und warm.'",
+            target: "Solen är gul och varm",
+            blocks: ["är", "Solen", "gul och varm", "regn"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 6 & 10): 'Im Winter haben wir Schnee.'",
+            target: "På vintern har vi snö",
+            blocks: ["har vi", "På vintern", "snö", "sol"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 2 & 10): 'Im Sommer esse ich Eis.'",
+            target: "På sommaren äter jag glass",
+            blocks: ["äter jag", "På sommaren", "glass", "mjölk"]
+          }
+        ],
+        notebookTask: "☀️ <b>Wetter-Bericht:</b> Schreibe deinen Lieblingssatz ins Heft und zeichne das passende Wetter dazu.",
         test: {
           question: "Was ist das Gegenteil von 'kallt' (Mod. 8)?",
           correct: "varmt",
@@ -607,16 +736,27 @@
           { id: 6, sv: "har", de: "hat (🔄 Mod. 3)" }
         ],
         writing: {
-          letter: "P",
-          word: "Pippi",
-          instruction: "Spure das P und den Namen 'Pippi' nach!"
+          phrases: ["en häst och en apa", "bra vänner"],
+          instruction: "Spure Pippis Tiere und Freunde nach!"
         },
-        builder: {
-          instruction: "Verbinde Modul 3 & 11: 'Pippi hat ein Pferd und einen Affen.'",
-          target: "Pippi har en häst och en apa",
-          blocks: ["har", "Pippi", "en häst", "och en apa"],
-          task: "🐒 <b>Villa Kunterbunt:</b> Schreibe 'Pippi är stark!' (Pippi ist stark!) ins Heft und zeichne ihren kleinen Affen Herrn Nilsson."
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 3 & 11): 'Pippi hat ein Pferd und einen Affen.'",
+            target: "Pippi har en häst och en apa",
+            blocks: ["har", "Pippi", "en häst", "och en apa"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 4 & 11): 'Das Pferd ist weiss.'",
+            target: "Hästen är vit",
+            blocks: ["är", "Hästen", "vit", "blå"]
+          },
+          {
+            instruction: "Satz 3 (Mod. 1 & 11): 'Was isst der Affe?'",
+            target: "Vad äter apan?",
+            blocks: ["äter", "Vad", "apan?", "ser"]
+          }
+        ],
+        notebookTask: "🐒 <b>Villa Kunterbunt:</b> Schreibe 'Pippi är stark!' (Pippi ist stark!) und die Frage 'Vad äter apan?' ins Heft.",
         test: {
           question: "Wie heisst 'ein Pferd' auf Schwedisch?",
           correct: "en häst",
@@ -642,16 +782,27 @@
           { id: 6, sv: "en björn", de: "ein Bär (🔄 Mod. 1)" }
         ],
         writing: {
-          letter: "Ö",
-          word: "sjö",
-          instruction: "Spure das Ö und das Wort 'sjö' (See) nach!"
+          phrases: ["i skogen", "vid en sjö"],
+          instruction: "Spure diese zwei schwedischen Natur-Orte nach!"
         },
-        builder: {
-          instruction: "Meister-Satz (Mod. 1, 2, 4 & 12): 'Im Wald sehe ich rote Beeren und einen Elch.'",
-          target: "I skogen ser jag röda bär och en älg",
-          blocks: ["ser jag", "I skogen", "röda bär", "och en älg"],
-          task: "🏆 <b>Schwedisch-Diplom:</b> Schreibe diesen Meister-Satz sauber in dein Heft! Du hast alle 12 Kapitel gemeistert – <i>Jättebra!</i> (Riesig gut!)"
-        },
+        builders: [
+          {
+            instruction: "Satz 1 (Mod. 1 & 12): 'Der Bär sieht einen Elch im Wald.'",
+            target: "Björnen ser en älg i skogen",
+            blocks: ["ser", "Björnen", "en älg", "i skogen"]
+          },
+          {
+            instruction: "Satz 2 (Mod. 3 & 12): 'Wir haben ein Zelt am See.'",
+            target: "Vi har ett tält vid sjön",
+            blocks: ["har", "Vi", "ett tält", "vid sjön"]
+          },
+          {
+            instruction: "Meister-Satz 3 (Mod. 1, 2, 4 & 12): 'Im Wald sehe ich rote Beeren und einen Elch.'",
+            target: "I skogen ser jag röda bär och en älg",
+            blocks: ["ser jag", "I skogen", "röda bär", "och en älg"]
+          }
+        ],
+        notebookTask: "🏆 <b>Schwedisch-Diplom:</b> Schreibe den Meister-Satz sauber in dein Heft! Du hast alle 12 Kapitel gemeistert – <i>Jättebra!</i> (Riesig gut!)",
         test: {
           question: "Was heisst 'ein See' auf Schwedisch?",
           correct: "en sjö",
@@ -666,6 +817,9 @@
     ];
 
     let currentScore = parseInt(localStorage.getItem('svenElchScore')) || 0;
+    let currentModule = null;
+    let currentBuilderIndex = 0;
+    let currentPhraseIndex = 0;
     let selectedCards = [];
     let selectedBlocks = [];
     let canvas, ctx, isDrawing = false;
@@ -694,21 +848,24 @@
     }
 
     function loadModule(modId) {
-      const mod = modules.find(m => m.id === modId);
-      const container = document.getElementById("moduleContent");
+      currentModule = modules.find(m => m.id === modId);
+      currentBuilderIndex = 0;
+      currentPhraseIndex = 0;
       selectedBlocks = [];
       canvasCompleted = false;
 
+      const container = document.getElementById("moduleContent");
+
       const cardsData = [];
-      mod.pairs.forEach(p => {
+      currentModule.pairs.forEach(p => {
         cardsData.push({ pairId: p.id, text: p.sv, lang: 'sv' });
         cardsData.push({ pairId: p.id, text: p.de, lang: 'de' });
       });
       cardsData.sort(() => Math.random() - 0.5);
 
       let html = `
-        <h2>${mod.title}</h2>
-        <div class="tip-box">${mod.tip}</div>
+        <h2>${currentModule.title}</h2>
+        <div class="tip-box">${currentModule.tip}</div>
 
         <!-- 1. ZUORDNUNG -->
         <div class="section-block">
@@ -725,13 +882,17 @@
 
         <!-- 2. SCHREIBWERKSTATT -->
         <div class="section-block">
-          <h3>2. ✍️ Schreib-Werkstatt</h3>
-          <p>${mod.writing.instruction}</p>
+          <h3>2. ✍️ Schreib-Werkstatt (Satzteile)</h3>
+          <p>${currentModule.writing.instruction}</p>
           <div class="canvas-container">
-            <canvas id="writeCanvas" width="320" height="120"></canvas>
-            <div>
-              <button class="action-btn" style="background:#7f8c8d;" onclick="clearCanvas('${mod.writing.letter} / ${mod.writing.word}')">Löschen</button>
-              <button class="action-btn" onclick="finishCanvas()">Fertig! 🧁</button>
+            <div style="font-size: 0.9rem; color: #555; font-weight: bold;" id="phraseCounter">
+              Satzteil 1 von ${currentModule.writing.phrases.length}
+            </div>
+            <canvas id="writeCanvas" width="460" height="120"></canvas>
+            <div class="canvas-controls">
+              <button class="speak-btn" onclick="speakCurrentPhrase()">🔊 Anhören & Nachsprechen</button>
+              <button class="action-btn" style="background:#7f8c8d;" onclick="resetCurrentCanvas()">Löschen</button>
+              <button class="action-btn" onclick="nextOrFinishCanvas()">Fertig / Nächster 🧁</button>
             </div>
           </div>
         </div>
@@ -739,19 +900,11 @@
         <!-- 3. SATZBAUKASTEN -->
         <div class="section-block">
           <h3>3. 🧱 Satz-Baukasten</h3>
-          <p>${mod.builder.instruction}</p>
-          <div class="builder-area">
-            <div class="drop-zone" id="dropZone"></div>
-            <div class="word-blocks">
-              ${mod.builder.blocks.map(w => `<button class="block-btn" onclick="addBlock('${w}')">${w}</button>`).join('')}
-              <button class="action-btn" style="background:#e74c3c;" onclick="resetBlocks()">Reset</button>
-              <button class="action-btn" onclick="checkSentence('${mod.builder.target}')">Prüfen</button>
-            </div>
-          </div>
+          <div class="builder-area" id="builderContainer"></div>
 
           <div class="notebook-box">
             <div class="notebook-icon">📝</div>
-            <div>${mod.builder.task}</div>
+            <div>${currentModule.notebookTask}</div>
           </div>
         </div>
 
@@ -759,9 +912,9 @@
         <div class="section-block">
           <h3>4. 🎯 Abschluss-Check</h3>
           <div class="quiz-box">
-            <strong>${mod.test.question}</strong>
+            <strong>${currentModule.test.question}</strong>
             <div class="quiz-options">
-              ${mod.test.options.map(o => `<button class="action-btn" onclick="checkQuiz('${o}', '${mod.test.correct}')">${o}</button>`).join('')}
+              ${currentModule.test.options.map(o => `<button class="action-btn" onclick="checkQuiz('${o}', '${currentModule.test.correct}')">${o}</button>`).join('')}
             </div>
             <div id="quizResult" style="margin-top:10px; font-weight:bold;"></div>
           </div>
@@ -771,17 +924,18 @@
         <div class="section-block" style="border-bottom:none;">
           <h3>5. 🇨🇭 vs 🇸🇪 Schweden-Häppchen</h3>
           <div class="fact-box">
-            <div class="fact-icon">${mod.fact.icon}</div>
+            <div class="fact-icon">${currentModule.fact.icon}</div>
             <div>
-              <strong>${mod.fact.title}</strong>
-              <p style="margin:5px 0 0 0; font-size:0.95rem;">${mod.fact.text}</p>
+              <strong>${currentModule.fact.title}</strong>
+              <p style="margin:5px 0 0 0; font-size:0.95rem;">${currentModule.fact.text}</p>
             </div>
           </div>
         </div>
       `;
 
       container.innerHTML = html;
-      setupCanvas(`${mod.writing.letter} / ${mod.writing.word}`);
+      setupCanvas(currentModule.writing.phrases[0]);
+      renderBuilder();
     }
 
     function handleCardClick(cardEl) {
@@ -814,6 +968,7 @@
       }
     }
 
+    // --- SCHREIBWERKSTATT LOGIK ---
     function setupCanvas(guideText) {
       canvas = document.getElementById("writeCanvas");
       ctx = canvas.getContext("2d");
@@ -830,7 +985,8 @@
 
     function clearCanvas(guideText) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 42px 'Comic Sans MS', 'Chalkboard SE', 'Verdana', sans-serif";
+      const fontSize = guideText.length > 16 ? 28 : 34;
+      ctx.font = `bold ${fontSize}px 'Comic Sans MS', 'Chalkboard SE', 'Verdana', sans-serif`;
       ctx.fillStyle = "#d0d7de";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -841,31 +997,76 @@
       ctx.lineCap = "round";
     }
 
-    function finishCanvas() {
-      if (!canvasCompleted) {
-        canvasCompleted = true;
-        addScore(1);
-        alert("Super geschrieben! ✨ Du hast eine Zimtschnecke verdient!");
+    function resetCurrentCanvas() {
+      clearCanvas(currentModule.writing.phrases[currentPhraseIndex]);
+    }
+
+    function speakCurrentPhrase() {
+      speak(currentModule.writing.phrases[currentPhraseIndex]);
+    }
+
+    function nextOrFinishCanvas() {
+      const phrases = currentModule.writing.phrases;
+      speak(phrases[currentPhraseIndex]);
+
+      if (currentPhraseIndex < phrases.length - 1) {
+        currentPhraseIndex++;
+        document.getElementById("phraseCounter").innerText = `Satzteil ${currentPhraseIndex + 1} von ${phrases.length}`;
+        clearCanvas(phrases[currentPhraseIndex]);
       } else {
-        alert("Du hast diese Schreibaufgabe bereits abgehakt! Fahre mit dem nächsten Teil fort. 👍");
+        if (!canvasCompleted) {
+          canvasCompleted = true;
+          addScore(1);
+          alert("Super nachgespurt und gesprochen! ✨ Du hast eine Zimtschnecke verdient!");
+        } else {
+          currentPhraseIndex = 0;
+          document.getElementById("phraseCounter").innerText = `Satzteil 1 von ${phrases.length}`;
+          clearCanvas(phrases[0]);
+        }
       }
     }
 
     function startDrawing(e) {
       isDrawing = true;
       const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
       ctx.beginPath();
-      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.moveTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
     }
 
     function draw(e) {
       if (!isDrawing) return;
       const rect = canvas.getBoundingClientRect();
-      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      ctx.lineTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
       ctx.stroke();
     }
 
     function stopDrawing() { isDrawing = false; }
+
+    // --- MEHRSTUFIGER SATZBAUKASTEN LOGIK ---
+    function renderBuilder() {
+      const builders = currentModule.builders;
+      const b = builders[currentBuilderIndex];
+      selectedBlocks = [];
+
+      const container = document.getElementById("builderContainer");
+      container.innerHTML = `
+        <div class="builder-header">
+          <span>${b.instruction}</span>
+          <span class="step-badge">Satz ${currentBuilderIndex + 1} von ${builders.length}</span>
+        </div>
+        <div class="drop-zone" id="dropZone"></div>
+        <div class="word-blocks">
+          ${b.blocks.map(w => `<button class="block-btn" onclick="addBlock('${w}')">${w}</button>`).join('')}
+          <button class="action-btn" style="background:#e74c3c;" onclick="resetBlocks()">Reset</button>
+          <button class="action-btn" onclick="checkSentence()">Prüfen</button>
+        </div>
+        <div class="builder-feedback" id="builderFeedback"></div>
+      `;
+    }
 
     function addBlock(word) {
       selectedBlocks.push(word);
@@ -875,16 +1076,36 @@
     function resetBlocks() {
       selectedBlocks = [];
       document.getElementById("dropZone").innerText = "";
+      document.getElementById("builderFeedback").innerHTML = "";
     }
 
-    function checkSentence(target) {
-      if (selectedBlocks.join(" ") === target) {
-        speak(target);
-        alert("Richtig gebaut! 🎉 Schau dir jetzt deinen Extra-Auftrag für das Heft an!");
+    function checkSentence() {
+      const builders = currentModule.builders;
+      const b = builders[currentBuilderIndex];
+      const feedback = document.getElementById("builderFeedback");
+
+      if (selectedBlocks.join(" ") === b.target) {
+        speak(b.target);
         addScore(1);
+
+        const hasNext = currentBuilderIndex < builders.length - 1;
+        feedback.style.color = "var(--success)";
+        feedback.innerHTML = `
+          <div>🎉 Richtig! Hör genau zu und sprich den Satz laut nach: <i>«${b.target}»</i></div>
+          <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="speak-btn" onclick="speak('${b.target}')">🗣️ Nochmal vorlesen</button>
+            ${hasNext ? `<button class="action-btn" onclick="nextSentence()">Nächster Satz ➔</button>` : `<span>✨ Alle Sätze in diesem Kapitel geschafft!</span>`}
+          </div>
+        `;
       } else {
-        alert("Fast! Prüfe die Reihenfolge der Wörter noch einmal.");
+        feedback.style.color = "#e74c3c";
+        feedback.innerText = "Fast! Prüfe die Reihenfolge der Wörter noch einmal.";
       }
+    }
+
+    function nextSentence() {
+      currentBuilderIndex++;
+      renderBuilder();
     }
 
     function checkQuiz(selected, correct) {
@@ -905,6 +1126,7 @@
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'sv-SE';
+        u.rate = 0.92; // Etwas ruhigeres Tempo zum Nachsprechen
         window.speechSynthesis.speak(u);
       }
     }
